@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#4f46e5" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Novel Studio" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" href="icon-192.png" />
+<link rel="stylesheet" href="app.css" />
+<title>Novel Studio</title>
+</head>
+<body>
+<header id="top">
+  <button id="btn-back" class="icon hidden" aria-label="Quay lại">‹</button>
+  <h1 id="title">Novel Studio</h1>
+  <button id="btn-settings" class="icon" aria-label="Cài đặt">⚙</button>
+</header>
+
+<main>
+  <!-- Thư viện -->
+  <section id="view-library">
+    <div class="bar">
+      <button id="btn-refresh" class="btn primary">☁ Cập nhật từ Drive</button>
+      <span id="lib-status" class="muted"></span>
+    </div>
+    <div id="lib-list" class="list"></div>
+    <p id="lib-empty" class="muted center hidden">Chưa có truyện. Vào ⚙ để đăng nhập Google Drive, rồi bấm “Cập nhật từ Drive”.</p>
+  </section>
+
+  <!-- Mục lục -->
+  <section id="view-book" class="hidden">
+    <div class="bar">
+      <button id="btn-continue" class="btn primary">▶ Tiếp tục nghe</button>
+      <button id="btn-update-book" class="btn">⟳ Cập nhật</button>
+    </div>
+    <input id="ch-search" class="search" type="search" placeholder="Tìm chương…" />
+    <div id="ch-list" class="list"></div>
+  </section>
+
+  <!-- Đọc -->
+  <section id="view-reader" class="hidden">
+    <article id="reader"></article>
+    <div class="nav-row">
+      <button id="btn-prev-ch" class="btn">‹ Chương trước</button>
+      <button id="btn-next-ch" class="btn">Chương sau ›</button>
+    </div>
+  </section>
+
+  <!-- Cài đặt -->
+  <section id="view-settings" class="hidden">
+    <h2>Google Drive</h2>
+    <label>OAuth Client ID (loại Web application)</label>
+    <input id="set-client-id" type="text" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com" />
+    <p class="muted small">Địa chỉ chuyển hướng cần khai báo: <code id="set-redirect"></code></p>
+    <div class="bar">
+      <button id="btn-login" class="btn primary">Đăng nhập Google</button>
+      <button id="btn-logout" class="btn">Đăng xuất</button>
+    </div>
+    <p id="login-status" class="muted"></p>
+    <h2>Giọng đọc</h2>
+    <label>Giọng</label>
+    <select id="set-voice"></select>
+    <label>Tốc độ <span id="set-rate-val">1.0x</span></label>
+    <input id="set-rate" type="range" min="0.6" max="2" step="0.05" value="1" />
+    <label class="check"><input id="set-autonext" type="checkbox" checked /> Tự động qua chương</label>
+    <label class="check"><input id="set-wake" type="checkbox" checked /> Giữ màn hình sáng khi đang nghe</label>
+    <h2>Hiển thị</h2>
+    <label>Cỡ chữ <span id="set-font-val">18</span></label>
+    <input id="set-font" type="range" min="14" max="30" step="1" value="18" />
+    <label class="check"><input id="set-images" type="checkbox" checked /> Tải ảnh minh họa khi tải truyện</label>
+    <h2>Dữ liệu</h2>
+    <button id="btn-clear" class="btn danger">Xóa dữ liệu truyện trên máy này</button>
+  </section>
+</main>
+
+<!-- Thanh nghe -->
+<footer id="player" class="hidden">
+  <div id="player-title" class="player-title"></div>
+  <div class="player-row">
+    <button id="p-prev" class="icon" aria-label="Đoạn trước">⏮</button>
+    <button id="p-play" class="icon big" aria-label="Phát / tạm dừng">▶</button>
+    <button id="p-next" class="icon" aria-label="Đoạn sau">⏭</button>
+    <button id="p-stop" class="icon" aria-label="Dừng">⏹</button>
+    <button id="p-goto" class="icon" aria-label="Tới chỗ đang nghe">🎯</button>
+  </div>
+</footer>
+<div id="toast" class="hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

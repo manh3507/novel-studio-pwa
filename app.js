@@ -525,8 +525,17 @@
     const sel = $("set-voice");
     const vs = speechSynthesis.getVoices();
     const vi = vs.filter((v) => /^vi/i.test(v.lang));
-    const list = vi.length ? vi : vs;
-    sel.innerHTML = list.map((v) => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("") || '<option value="">(Mặc định của máy)</option>';
+    // Ưu tiên giọng Google / Enhanced / Premium / High quality
+    const score = (v) => {
+      const n = v.name.toLowerCase();
+      let s = 0;
+      if (/google/.test(n)) s += 100;
+      if (/enhanced|premium|high.?quality|natural|wave(net)?/.test(n)) s += 50;
+      if (/vi|vn/.test(v.lang)) s += 10;
+      return s;
+    };
+    const list = (vi.length ? vi : vs).sort((a, b) => score(b) - score(a));
+    sel.innerHTML = list.map((v) => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})${score(v) > 100 ? " ⭐" : ""}</option>`).join("") || '<option value="">(Mặc định của máy)</option>';
     if (st.settings.voice) sel.value = st.settings.voice;
     if (!vi.length && vs.length) $("login-status").dataset.novi = "1";
   }

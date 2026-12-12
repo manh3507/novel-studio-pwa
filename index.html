@@ -29,7 +29,11 @@
       <span id="lib-status" class="muted"></span>
     </div>
     <div id="lib-list" class="list"></div>
-    <p id="lib-empty" class="muted center hidden">Chưa có truyện. Vào ⚙ để đăng nhập Google Drive, rồi bấm “Cập nhật từ Drive”.</p>
+    <div id="lib-empty" class="center hidden">
+      <div class="icon" style="font-size:3rem;opacity:.3;">📚</div>
+      <p class="muted">Chưa có truyện</p>
+      <p class="small muted">Đăng nhập Google Drive ở ⚙ Cài đặt, rồi bấm <strong>Cập nhật từ Drive</strong> để tải thư viện.</p>
+    </div>
   </section>
 
   <!-- Mục lục -->
@@ -53,34 +57,56 @@
 
   <!-- Cài đặt -->
   <section id="view-settings" class="hidden">
-    <h2>Google Drive</h2>
-    <label>OAuth Client ID (loại Web application)</label>
-    <input id="set-client-id" type="text" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com" />
-    <p class="muted small">Địa chỉ chuyển hướng cần khai báo: <code id="set-redirect"></code></p>
-    <div class="bar">
-      <button id="btn-login" class="btn primary">Đăng nhập Google</button>
-      <button id="btn-logout" class="btn">Đăng xuất</button>
+    <div class="card" style="border:none;box-shadow:none;padding:0;background:transparent;">
+      <h2>Google Drive</h2>
+      <label>OAuth Client ID (loại Web application)</label>
+      <input id="set-client-id" type="text" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com" />
+      <p class="muted small">Địa chỉ chuyển hướng cần khai báo: <code id="set-redirect"></code></p>
+      <div class="bar">
+        <button id="btn-login" class="btn primary">Đăng nhập Google</button>
+        <button id="btn-logout" class="btn">Đăng xuất</button>
+      </div>
+      <p id="login-status" class="muted"></p>
     </div>
-    <p id="login-status" class="muted"></p>
-    <h2>Giọng đọc</h2>
-    <label>Giọng</label>
-    <select id="set-voice"></select>
-    <label>Tốc độ <span id="set-rate-val">1.0x</span></label>
-    <input id="set-rate" type="range" min="0.6" max="2" step="0.05" value="1" />
-    <label class="check"><input id="set-autonext" type="checkbox" checked /> Tự động qua chương</label>
-    <label class="check"><input id="set-wake" type="checkbox" checked /> Giữ màn hình sáng khi đang nghe</label>
-    <h2>Hiển thị</h2>
-    <label>Cỡ chữ <span id="set-font-val">18</span></label>
-    <input id="set-font" type="range" min="14" max="30" step="1" value="18" />
-    <label class="check"><input id="set-images" type="checkbox" checked /> Tải ảnh minh họa khi tải truyện</label>
-    <h2>Dữ liệu</h2>
-    <button id="btn-clear" class="btn danger">Xóa dữ liệu truyện trên máy này</button>
+
+    <div class="card" style="border:none;box-shadow:none;padding:0;background:transparent;margin-top:1.5rem;">
+      <h2>Giọng đọc</h2>
+      <label>Giọng</label>
+      <select id="set-voice"></select>
+      <label>Tốc độ <span id="set-rate-val">1.0x</span></label>
+      <input id="set-rate" type="range" min="0.6" max="2" step="0.05" value="1" />
+      <label class="check"><input id="set-autonext" type="checkbox" checked /> Tự động qua chương</label>
+      <label class="check"><input id="set-wake" type="checkbox" checked /> Giữ màn hình sáng khi đang nghe</label>
+    </div>
+
+    <div class="card" style="border:none;box-shadow:none;padding:0;background:transparent;margin-top:1.5rem;">
+      <h2>Hiển thị</h2>
+      <label>Cỡ chữ <span id="set-font-val">18</span></label>
+      <input id="set-font" type="range" min="14" max="30" step="1" value="18" />
+      <label>Font chữ</label>
+      <select id="set-font-family">
+        <option value="sans">Sans-serif (hiện đại)</option>
+        <option value="serif">Serif (truyện, sách)</option>
+        <option value="mono">Monospace (code)</option>
+      </select>
+      <label class="check"><input id="set-images" type="checkbox" checked /> Tải ảnh minh họa khi tải truyện</label>
+      <label class="check"><input id="set-night" type="checkbox" /> Chế độ đêm (tuân theo hệ thống)</label>
+    </div>
+
+    <div class="card" style="border:none;box-shadow:none;padding:0;background:transparent;margin-top:1.5rem;">
+      <h2>Dữ liệu</h2>
+      <button id="btn-clear" class="btn danger">Xóa dữ liệu truyện trên máy này</button>
+      <p class="small muted" style="margin-top:0.5rem;">Xóa toàn bộ truyện, tiến độ đọc và cài đặt cục bộ. Không ảnh hưởng dữ liệu trên Google Drive.</p>
+    </div>
   </section>
 </main>
 
 <!-- Thanh nghe -->
 <footer id="player" class="hidden">
   <div id="player-title" class="player-title"></div>
+  <div class="player-progress" id="player-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Tiến trình phát">
+    <div class="player-progress-fill" id="player-progress-fill"></div>
+  </div>
   <div class="player-row">
     <button id="p-prev" class="icon" aria-label="Đoạn trước">⏮</button>
     <button id="p-play" class="icon big" aria-label="Phát / tạm dừng">▶</button>

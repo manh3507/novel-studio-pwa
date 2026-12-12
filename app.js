@@ -32,7 +32,7 @@
 
   // ---------- Trạng thái ----------
   const st = {
-    settings: { clientId: "", voice: "", rate: 1, autonext: true, wake: true, font: 18, images: true },
+    settings: { clientId: "", voice: "", rate: 1, autonext: true, wake: true, font: 18, fontFamily: "sans", theme: "auto", images: true },
     files: new Map(), // tên file trên Drive → id
     remote: {}, // id truyện → meta trên Drive
     books: {}, // id truyện → bản ghi đã tải
@@ -401,6 +401,15 @@
       $("reader").querySelectorAll(".active").forEach((n) => n.classList.remove("active"));
       const n = $("reader").querySelector(`[data-i="${tts.pos}"]`);
       if (n) n.classList.add("active");
+      tts.progress();
+    },
+    progress() {
+      const total = st.chapter ? st.chapter.blocks.length : 0;
+      const pct = total ? Math.round(((tts.pos + 1) / total) * 100) : 0;
+      const fill = $("player-progress-fill");
+      if (fill) fill.style.width = pct + "%";
+      const bar = $("player-progress");
+      if (bar) bar.setAttribute("aria-valuenow", String(pct));
     },
     voice() {
       const vs = speechSynthesis.getVoices();
@@ -530,13 +539,26 @@
     $("set-wake").checked = st.settings.wake;
     $("set-font").value = st.settings.font;
     $("set-font-val").textContent = st.settings.font;
+    $("set-font-family").value = st.settings.fontFamily || "sans";
+    $("set-theme").value = st.settings.theme || "auto";
     $("set-images").checked = st.settings.images;
     fillVoices();
     const t = await dbGet("kv", "token");
     const ok = t && Date.now() < t.exp;
     $("login-status").textContent = ok ? `✓ Đã đăng nhập (còn khoảng ${Math.max(1, Math.round((t.exp - Date.now()) / 60000))} phút).` : "Chưa đăng nhập hoặc phiên đã hết hạn. Đọc/nghe truyện đã tải vẫn dùng bình thường khi không có mạng.";
   }
-  function applyFont() { document.documentElement.style.setProperty("--font", st.settings.font + "px"); }
+  const READER_FONTS = { sans: "var(--font-sans)", serif: "var(--font-serif)", mono: "var(--font-mono)" };
+  function applyFont() {
+    const root = document.documentElement;
+    root.style.setProperty("--font-size", st.settings.font + "px");
+    root.style.setProperty("--reader-font", READER_FONTS[st.settings.fontFamily] || "var(--font-sans)");
+  }
+  function applyTheme() {
+    const root = document.documentElement;
+    const t = st.settings.theme || "auto";
+    if (t === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", t);
+  }
 
   function bind() {
     $("btn-back").onclick = back;
@@ -575,6 +597,8 @@
     $("set-autonext").onchange = () => { st.settings.autonext = $("set-autonext").checked; upd(); };
     $("set-wake").onchange = () => { st.settings.wake = $("set-wake").checked; upd(); };
     $("set-font").oninput = () => { st.settings.font = Number($("set-font").value); $("set-font-val").textContent = st.settings.font; upd(); };
+    $("set-font-family").onchange = () => { st.settings.fontFamily = $("set-font-family").value; upd(); };
+    $("set-theme").onchange = () => { st.settings.theme = $("set-theme").value; applyTheme(); upd(); };
     $("set-images").onchange = () => { st.settings.images = $("set-images").checked; upd(); };
     $("set-client-id").onchange = () => { st.settings.clientId = $("set-client-id").value.trim(); upd(); };
     $("btn-clear").onclick = async () => {
@@ -596,6 +620,7 @@
     await consumeTokenFromHash();
     await loadLocal();
     applyFont();
+    applyTheme();
     bind();
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
     renderLibrary();

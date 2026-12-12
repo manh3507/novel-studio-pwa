@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
+  const DEFAULT_CLIENT_ID = "1026406418510-5vo4a44dbapdd7397gescniephptldei.apps.googleusercontent.com";
   const SCOPE = "https://www.googleapis.com/auth/drive.appdata";
   const CHUNK = 50;
   const PROGRESS_FILE = "gnes_progress.json";
@@ -68,13 +69,13 @@
     toast("Đã đăng nhập Google Drive.");
   }
   async function loginGoogle() {
-    st.settings.clientId = $("set-client-id").value.trim();
+    st.settings.clientId = $("set-client-id").value.trim() || DEFAULT_CLIENT_ID;
     await saveSettings();
     if (!st.settings.clientId) return toast("Hãy nhập OAuth Client ID.");
     const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
     localStorage.setItem("oauthState", state);
     const q = new URLSearchParams({
-      client_id: st.settings.clientId, redirect_uri: redirectUri(), response_type: "token", scope: SCOPE, state, include_granted_scopes: "true"
+      client_id: st.settings.clientId, redirect_uri: redirectUri(), response_type: "token", scope: SCOPE, state, include_granted_scopes: "true", prompt: "consent"
     });
     location.href = `https://accounts.google.com/o/oauth2/v2/auth?${q}`;
   }
@@ -173,6 +174,7 @@
   // ---------- Thư viện / tải truyện ----------
   async function loadLocal() {
     st.settings = { ...st.settings, ...((await dbGet("kv", "settings")) || {}) };
+    if (!st.settings.clientId) st.settings.clientId = DEFAULT_CLIENT_ID;
     st.progress = (await dbGet("kv", "progress")) || {};
     st.remote = (await dbGet("kv", "remote")) || {};
     for (const b of await dbAll("books")) st.books[b.meta.id] = b;

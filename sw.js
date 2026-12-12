@@ -1,5 +1,5 @@
 // Service worker: lưu sẵn khung ứng dụng để mở được khi không có mạng (dữ liệu truyện nằm trong IndexedDB).
-const CACHE = "novel-studio-m-v1";
+const CACHE = "novel-studio-m-v2";
 const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

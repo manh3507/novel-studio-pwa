@@ -617,6 +617,15 @@
       renderLibrary();
       toast("Đã xóa.");
     };
+    $("btn-nuke").onclick = async () => {
+      if (!confirm("⚠️ XÓA SẠCH HỆT: truyện, cài đặt, token, tiến độ đọc CỤC BỘ. Drive KHÔNG bị ảnh hưởng. Tiếp tục?")) return;
+      if (!confirm("Xác nhận lần 2: Mọi thứ trên máy này sẽ mất. Bạn phải đăng nhập Drive lại.")) return;
+      for (const s of ["books", "chunks", "imgs", "kv"]) await dbClear(s);
+      st.books = {}; st.settings = {}; st.token = null;
+      renderLibrary(); fillSettings();
+      toast("Đã reset về mới cài. F5 để load lại.");
+      setTimeout(() => location.reload(), 1500);
+    };
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) schedulePush(true);
       else if (tts.active && st.settings.wake && navigator.wakeLock) navigator.wakeLock.request("screen").then((w) => (tts.wake = w)).catch(() => {});
